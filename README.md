@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StatusPage
+
+A simple, self-hosted status page for monitoring your services. Built with Next.js, TypeScript, and Tailwind CSS.
+
+![StatusPage](https://img.shields.io/badge/status-operational-green) ![License](https://img.shields.io/badge/license-MIT-blue) ![Next.js](https://img.shields.io/badge/Next.js-15-black)
+
+## Features
+
+- **Service Monitoring** — Add services with name, URL, and check interval
+- **Status Indicators** — Operational, Degraded Performance, Major Outage
+- **90-Day Uptime** — Per-service uptime percentage tracking
+- **30-Day Uptime Chart** — Visual bar chart per service
+- **Incident Management** — Create incidents with severity levels and timeline updates
+- **Public Status Page** — Clean, minimal view for your users
+- **Admin Panel** — Manage services and post incident updates
+- **Dark/Light Mode** — Toggle between themes
+- **RSS Feed** — Placeholder endpoint at `/rss`
+- **Email Notifications** — Placeholder hooks for status change alerts
+- **localStorage** — All data persisted client-side (no database required)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Clone
+git clone https://github.com/marcm0de/statuspage.git
+cd statuspage
+
+# Install
+npm install
+
+# Run
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) for the public status page.
+Open [http://localhost:3000/admin](http://localhost:3000/admin) for the admin panel.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [Next.js 15](https://nextjs.org/) — React framework
+- [TypeScript](https://www.typescriptlang.org/) — Type safety
+- [Tailwind CSS](https://tailwindcss.com/) — Styling
+- [Zustand](https://zustand-demo.pmnd.rs/) — State management with localStorage persistence
+- [Framer Motion](https://www.framer.com/motion/) — Animations
+- [Lucide React](https://lucide.dev/) — Icons
+- [date-fns](https://date-fns.org/) — Date utilities
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── page.tsx          # Public status page
+│   ├── admin/page.tsx    # Admin panel
+│   ├── rss/route.ts      # RSS feed endpoint
+│   └── layout.tsx        # Root layout
+├── components/
+│   ├── Header.tsx
+│   ├── OverallStatus.tsx
+│   ├── ServiceCard.tsx
+│   ├── IncidentTimeline.tsx
+│   ├── ThemeProvider.tsx
+│   └── admin/
+│       ├── ServiceManager.tsx
+│       └── IncidentManager.tsx
+└── lib/
+    ├── types.ts          # TypeScript interfaces
+    ├── store.ts          # Zustand store
+    ├── mock-data.ts      # Sample data generator
+    └── utils.ts          # Helper functions
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Extending
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This is designed as a starting point. To make it production-ready:
 
-## Deploy on Vercel
+1. **Real monitoring** — Replace mock data with actual HTTP health checks (cron job or serverless function)
+2. **Database** — Swap localStorage for PostgreSQL/SQLite
+3. **Authentication** — Add auth to the admin panel (NextAuth.js, Clerk, etc.)
+4. **Email notifications** — Wire up the placeholder hooks to SendGrid/Resend/SES
+5. **RSS feed** — Generate from real incident data
+6. **API** — Add REST/GraphQL endpoints for programmatic access
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
