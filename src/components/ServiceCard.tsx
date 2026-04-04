@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Service } from '@/lib/types';
 import { getStatusDotColor, getStatusLabel, calculateOverallUptime, getUptimeBarColor } from '@/lib/utils';
+import { UptimeBadge } from './UptimeBadge';
 
 export function ServiceCard({ service, index }: { service: Service; index: number }) {
   const uptime = calculateOverallUptime(service.uptimeHistory, 90);
@@ -49,6 +50,8 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
         <span>30 days ago</span>
         <span>Today</span>
       </div>
+
+      <UptimeBadge service={service} />
     </motion.div>
   );
 }
